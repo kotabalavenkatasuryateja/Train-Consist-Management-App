@@ -1,68 +1,60 @@
-import java.util.*;
-
 public class UC15_TrainConsistApp {
 
-    // Step 1: Custom Runtime Exception
+    // ✅ Custom Runtime Exception
     static class CargoSafetyException extends RuntimeException {
         public CargoSafetyException(String message) {
             super(message);
         }
     }
 
-    // Step 2: Goods Bogie class
+    // ✅ Goods Bogie Model
     static class GoodsBogie {
-        String type;
+        String shape;
         String cargo;
 
-        public GoodsBogie(String type) {
-            this.type = type;
+        GoodsBogie(String shape) {
+            this.shape = shape;
         }
 
-        // Step 3: Assign cargo safely
-        public void assignCargo(String cargo) {
+        // ✅ Assign cargo with validation
+        void assignCargo(String cargo) {
 
             try {
-                // Rule: Rectangular cannot carry Petroleum
-                if (type.equalsIgnoreCase("Rectangular") &&
+                // ❌ Rule: Rectangular bogie cannot carry Petroleum
+                if (shape.equalsIgnoreCase("Rectangular") &&
                         cargo.equalsIgnoreCase("Petroleum")) {
 
-                    throw new CargoSafetyException(
-                            "Unsafe: Rectangular cannot carry Petroleum"
-                    );
+                    throw new CargoSafetyException("Unsafe cargo assignment!");
                 }
 
+                // ✅ Safe assignment
                 this.cargo = cargo;
-                System.out.println(type + " assigned with " + cargo + " ✅");
+                System.out.println("Cargo assigned successfully -> " + cargo);
 
             } catch (CargoSafetyException e) {
                 System.out.println("Error: " + e.getMessage());
 
             } finally {
-                System.out.println("Assignment completed.\n");
+                System.out.println("Cargo validation completed for " + shape + " bogie");
             }
-        }
-
-        @Override
-        public String toString() {
-            return type + " (" + cargo + ")";
         }
     }
 
+    // ✅ Main (demo)
     public static void main(String[] args) {
 
-        System.out.println("=== UC15: Safe Cargo Assignment ===");
+        System.out.println("======================================");
+        System.out.println("UC15 - Safe Cargo Assignment");
+        System.out.println("======================================");
 
-        // Step 4: Create bogies
         GoodsBogie b1 = new GoodsBogie("Cylindrical");
+        b1.assignCargo("Petroleum"); // ✅ valid
+
+        System.out.println();
+
         GoodsBogie b2 = new GoodsBogie("Rectangular");
+        b2.assignCargo("Petroleum"); // ❌ invalid
 
-        // Step 5: Assign cargo
-        b1.assignCargo("Petroleum");   // valid
-        b2.assignCargo("Petroleum");   // invalid
-
-        // Step 6: Program continues
-        System.out.println("Final Bogie Status:");
-        System.out.println(b1);
-        System.out.println(b2);
+        System.out.println("\nUC15 runtime handling completed...");
     }
 }
